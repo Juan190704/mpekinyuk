@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terimakasih Pempek Skuy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Poppins", "sans-serif"],
+            },
+            colors: {
+              brandBlue: "#1F4E79",
+              brandOrange: "#E08E35",
+            },
+            keyframes: {
+              fadeInUp: {
+                "0%": { opacity: "0", transform: "translateY(30px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+              blink: {
+                "0%, 100%": { opacity: "1" },
+                "50%": { opacity: "0" },
+              },
+            },
+            animation: {
+              enter: "fadeInUp 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards",
+              cursor: "blink 1s step-end infinite",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        background-color: #ffffff;
+      }
+
+      /* Class tambahan untuk kursor mengetik */
+      .typing-cursor::after {
+        content: "|";
+        display: inline-block;
+        margin-left: 2px;
+        color: #e08e35; /* Warna oranye */
+        animation: blink 1s step-end infinite;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex items-center justify-center p-4">
+    <main
+      class="w-full max-w-lg flex flex-col items-center text-center opacity-0 animate-enter space-y-6 py-8"
+    >
+      <div
+        class="w-32 h-32 mb-2 rounded-full overflow-hidden border-4 border-white shadow-lg relative bg-white transform transition hover:scale-105 duration-300"
+      >
+        <img
+          src="logo.jpg"
+          alt="Logo Pempek Skuy"
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      <div class="space-y-1 px-2">
+        <h1 class="text-brandBlue font-bold text-2xl sm:text-3xl tracking-wide">
+          Hai!
+        </h1>
+        <h2 class="text-brandBlue font-bold text-lg sm:text-xl">
+          Terimakasih ya sudah beli pempek kami :)
+        </h2>
+      </div>
+
+      <div
+        class="w-full border-[6px] border-brandBlue rounded-[3rem] px-6 py-10 my-4 shadow-sm flex items-center justify-center min-h-[180px]"
+      >
+        <p
+          id="quote-text"
+          class="typing-cursor text-brandBlue font-bold text-lg sm:text-xl leading-relaxed break-words px-2"
+        ></p>
+      </div>
+
+      <div class="pt-6 space-y-3">
+        <p class="text-brandBlue font-bold text-lg">
+          Mau pesan lagi? Hubungi kami
+        </p>
+
+        <div
+          class="flex items-center justify-center space-x-2 text-brandBlue font-bold text-lg transition hover:text-brandOrange cursor-pointer"
+        >
+          <i
+            class="fa-solid fa-phone-volume text-xl transform rotate-[-10deg]"
+          ></i>
+          <span>+62 896-0263-6326</span>
+        </div>
+
+        <div
+          class="flex items-center justify-center space-x-2 text-brandBlue font-bold text-lg transition hover:text-brandOrange cursor-pointer"
+        >
+          <i class="fa-brands fa-instagram text-2xl"></i>
+          <span>mpek.skuy</span>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const quotes = [
+        "“Cinta itu kayak pempek: sesederhana adonan, tapi bisa bikin hidup jadi lebih nikmat.”",
+        "“Kadang yang kita butuh cuma hati tenang, rasa syukur, dan sepiring pempek hangat.”",
+        "“Seperti cuko dan pempek, beberapa hal memang tercipta untuk saling melengkapi.”",
+        "“Bahagia itu sederhana… kadang cuma ditemani orang yang tepat dan rasa gurih pempek di meja.”",
+        "“Hidup gak selalu manis, tapi ada gurihnya sendiri kalau dijalani dengan ikhlas.”",
+        "“Ketenangan itu kayak cuko yang pas: gak terlalu pedas, gak terlalu manis—seimbang.”",
+        "“Setiap langkah kecilmu, kumpulkan terus… sama seperti adonan yang lama-lama jadi pempek sempurna.”",
+        "“Pempek itu bukti: hal sederhana bisa membawa banyak kenangan indah.”",
+        "“Cintai prosesmu; bahkan pempek pun harus direbus dulu sebelum jadi lebih enak.”",
+        "“Dalam hidup, selalu ada rasa yang menyatukan—kayak cuko yang bikin semuanya jadi lengkap.”",
+        "“Setiap rasa punya cerita, seperti pempek yang selalu ngingetin kita pada rumah dan orang-orang tersayang.”",
+        "“Hidup itu pilihan: mau ribut sama pikiran sendiri, atau menikmati hari dengan hati yang tenang seperti makan pempek sore-sore.”",
+        "“Beberapa kenangan sederhana ternyata paling nempel, kayak aroma pempek baru digoreng.”",
+        "“Jatuh cinta itu mirip pempek kapal selam—kelihatannya biasa, tapi dalamnya penuh kejutan baik.”",
+        "“Kadang kita cuma butuh istirahat bentar, tarik napas, dan ingat kalau hidup tetap bisa seenak cuko hangat.”",
+        "“Rasa syukur itu bikin hidup lebih gurih, sama kayak cuko yang pas bikin pempek makin sempurna.”",
+        "“Waktu bersama orang yang kita sayang itu berharga… kayak gigitan pertama pempek yang paling nikmat.”",
+        "“Bersabar itu seni, sama seperti nunggu pempek matang dengan aroma yang bikin gak sabar.”",
+        "“Cinta yang baik itu kayak cuko yang seimbang—ada manis, ada pedas, tapi tetap bikin nyaman.”",
+        "“Setiap hari punya rasa sendiri. Nikmati saja, seperti menikmati sepiring pempek tanpa buru-buru.”",
+      ];
+
+      function typeWriterEffect(text, elementId) {
+        const element = document.getElementById(elementId);
+        element.innerHTML = ""; // Bersihkan teks awal
+        let i = 0;
+
+        function type() {
+          if (i < text.length) {
+            element.innerHTML += text.charAt(i);
+            i++;
+            // Kecepatan mengetik acak (antara 30ms sampai 80ms) agar terlihat natural seperti manusia
+            let randomSpeed = Math.floor(Math.random() * (80 - 30 + 1) + 30);
+            setTimeout(type, randomSpeed);
+          } else {
+            // Jika sudah selesai mengetik, hilangkan kursor setelah 1 detik (opsional)
+            // element.classList.remove("typing-cursor");
+          }
+        }
+        type();
+      }
+
+      window.onload = function () {
+        // Pilih quote acak
+        const randomIndex = Math.floor(Math.random() * quotes.length);
+        const selectedQuote = quotes[randomIndex];
+
+        // Beri sedikit delay sebelum mulai mengetik agar animasi 'enter' selesai dulu
+        setTimeout(() => {
+          typeWriterEffect(selectedQuote, "quote-text");
+        }, 800);
+      };
+    </script>
+  </body>
+</html>
